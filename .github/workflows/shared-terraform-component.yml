@@ -104,5 +104,5 @@ jobs:
     if: ${{ always() && github.event_name == 'push' && needs.ci.result == 'success' && needs.readme.result == 'success' }}
     with:
       runs-on: ${{ inputs.runs-on }}
-      publish: ${{ needs.readme.outputs.changes_detected == 'false' }}
+      publish: ${{ needs.readme.outputs.changes_detected != 'true' }}
     secrets: inherit
