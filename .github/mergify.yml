@@ -247,24 +247,6 @@ pull_request_rules:
       merge:
         method: squash
 
-  - name: "Add approved PR to merge queue"
-    conditions:
-      - *is_a_bot    
-      - *is_open
-      - *not_in_conflict
-      - *not_wip
-      - *is_approved
-      - *checks_are_passing
-      - not:
-          *readme_updated
-    actions:
-      github_actions:
-        workflow:
-          dispatch:
-            - workflow: automerge.yml
-              inputs:
-                pr_number: "{{ number }}"
-
   - name: "Request approval for PRs"
     conditions:
       - *is_open    
